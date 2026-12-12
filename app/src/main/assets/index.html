@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lifestyle &amp; Habits</title>
+<meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="static/logo.png">
+<link rel="apple-touch-icon" href="static/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true"></div>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand-row">
+      <div class="brand"><img class="logo" src="static/logo.png" alt="Logo"><span>Lifestyle &amp; Habits</span></div>
+      <button class="icon-btn" id="themeQuickBtn" type="button" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">☀️</button>
+    </div>
+    <div class="userbox">
+      <div class="user-info">
+        <span class="muted small">Signed in as</span>
+        <strong id="userName"></strong>
+      </div>
+      <button class="btn ghost small" id="logoutBtn" type="button">Log out</button>
+    </div>
+    <nav id="nav" aria-label="Main">
+      <div class="navgroup">Every day</div>
+      <a href="#dashboard" data-route="dashboard">Dashboard</a>
+      <a href="#sleep" data-route="sleep">Sleep Tracker</a>
+      <a href="#habits" data-route="habits">Habit Tracker</a>
+      <a href="#tasks" data-route="tasks">Task Manager</a>
+      <a href="#goals" data-route="goals">Goal Manager</a>
+      <div class="navgroup">Insights</div>
+      <a href="#analytics" data-route="analytics">Productivity Analytics</a>
+      <a href="#predictions" data-route="predictions">AI Predictions</a>
+      <a href="#report" data-route="report">Weekly Report</a>
+      <div class="navgroup">Me</div>
+      <a href="#achievements" data-route="achievements">Achievements</a>
+      <a href="#settings" data-route="settings">Settings</a>
+    </nav>
+    <div class="modelstate" id="modelState" aria-live="polite"></div>
+  </aside>
+  <main class="main">
+    <div id="view" tabindex="-1"></div>
+  </main>
+</div>
+
+<section class="auth" id="auth" hidden>
+  <div class="auth-card">
+    <div class="brand-row">
+      <div class="brand"><img class="logo" src="static/logo.png" alt="Logo"><span>Lifestyle &amp; Habits</span></div>
+      <button class="icon-btn" id="themeAuthBtn" type="button" title="Toggle Theme">☀️</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" id="tabLogin" role="tab">Log in</button>
+      <button type="button" class="tab" id="tabRegister" role="tab">Create account</button>
+    </div>
+    <form id="loginForm" class="stack">
+      <label>Username<input name="username" autocomplete="username" required maxlength="30"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Log in</button>
+      <p class="muted small">Demo account: <b>demo_u0001</b> / <b>demo1234</b></p>
+    </form>
+    <form id="registerForm" class="stack" hidden>
+      <label>Name<input name="name" required maxlength="60"></label>
+      <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="30" placeholder="letters, numbers, _ . -"></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="at least 6 characters"></label>
+      <div class="row2">
+        <label>Age<input name="age" type="number" min="10" max="110"></label>
+        <label>Gender
+          <select name="gender"><option value="">–</option><option>Female</option><option>Male</option><option>Non-binary</option></select>
+        </label>
+      </div>
+      <label>Occupation<input name="occupation" maxlength="60"></label>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="seed.js"></script>
+<script src="models.js"></script>
+<script src="localapi.js"></script>
+<script src="static/app.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>
